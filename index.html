@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartMess - Hostel Food Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- LOGIN PAGE -->
+  <section id="loginPage" class="login-page">
+    <div class="login-card">
+      <div class="logo">SM</div>
+      <h1>SmartMess</h1>
+      <p class="subtitle">Smart Hostel Food Management System</p>
+
+      <h2>Welcome Back!</h2>
+      <p>Login to continue to your portal.</p>
+
+      <form id="loginForm">
+        <label for="loginName">Student Name (students only)</label>
+        <input type="text" id="loginName"
+               placeholder="Enter your full name">
+
+        <label for="loginId">Your ID</label>
+        <input type="text" id="loginId"
+               placeholder="Example: S12345 or M12345"
+               required>
+
+        <button type="submit" class="primary full">
+          Login
+        </button>
+      </form>
+
+      <p id="loginMessage" class="message"></p>
+      <p class="login-hint">
+        Student: S followed by 5 digits<br>
+        Manager: M followed by 5 digits
+      </p>
+    </div>
+  </section>
+
+  <!-- STUDENT PORTAL -->
+  <div id="studentPortal" class="hidden">
+    <header class="topbar">
+      <div>
+        <h1>SmartMess</h1>
+        <p>Student Portal</p>
+      </div>
+      <div class="account">
+        <span id="studentWelcome"></span>
+        <button class="logout" onclick="logout()">Logout</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="welcome">
+        <h2>Welcome, <span id="studentHeading"></span>!</h2>
+        <p>Book your meals and help reduce food waste.</p>
+      </section>
+
+      <nav class="tabs">
+        <button class="tab active" data-tab="studentHome">My Bookings</button>
+        <button class="tab" data-tab="studentMenu">Weekly Menu</button>
+        <button class="tab" data-tab="studentFeedback">Meal Feedback</button>
+      </nav>
+
+      <section id="studentHome" class="page active">
+        <div class="panel">
+          <h2>Book Your Meal</h2>
+          <form id="bookingForm" class="form-grid">
+            <input type="date" id="bookingDate" required>
+
+            <select id="bookingMeal" required>
+              <option value="">Select meal</option>
+              <option>Breakfast</option>
+              <option>Lunch</option>
+              <option>Dinner</option>
+            </select>
+
+            <button class="primary" type="submit">Book Meal</button>
+          </form>
+          <p id="bookingMessage" class="message"></p>
+        </div>
+
+        <div class="panel">
+          <h2>My Bookings</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Date</th><th>Meal</th><th>Action</th></tr>
+              </thead>
+              <tbody id="myBookings"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="studentMenu" class="page">
+        <div class="panel">
+          <h2>Today's Weekly Menu</h2>
+          <div id="menuDisplay" class="menu-grid"></div>
+        </div>
+      </section>
+
+      <section id="studentFeedback" class="page">
+        <div class="panel">
+          <h2>Give Your Meal Feedback</h2>
+          <form id="feedbackForm" class="form-grid">
+            <select id="feedbackMeal" required>
+              <option value="">Select meal</option>
+              <option>Breakfast</option>
+              <option>Lunch</option>
+              <option>Dinner</option>
+            </select>
+
+            <select id="rating" required>
+              <option value="">Select rating</option>
+              <option value="5">5 - Excellent</option>
+              <option value="4">4 - Very Good</option>
+              <option value="3">3 - Good</option>
+              <option value="2">2 - Average</option>
+              <option value="1">1 - Poor</option>
+            </select>
+
+            <textarea id="feedbackText"
+              placeholder="Write your feedback..." required></textarea>
+
+            <button class="primary" type="submit">Submit Feedback</button>
+          </form>
+          <p id="feedbackMessage" class="message"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MANAGER PORTAL -->
+  <div id="managerPortal" class="hidden">
+    <header class="topbar">
+      <div>
+        <h1>SmartMess</h1>
+        <p>Manager Dashboard</p>
+      </div>
+      <div class="account">
+        <span>Manager ID: <strong id="managerWelcome"></strong></span>
+        <button class="logout" onclick="logout()">Logout</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="welcome">
+        <h2>Manager Dashboard</h2>
+        <p>Monitor meal demand, stock and food waste.</p>
+      </section>
+
+      <nav class="tabs">
+        <button class="tab active" data-tab="managerHome">Overview</button>
+        <button class="tab" data-tab="managerMenu">Manage Menu</button>
+        <button class="tab" data-tab="managerInventory">Inventory</button>
+        <button class="tab" data-tab="managerWaste">Food Waste</button>
+        <button class="tab" data-tab="managerFeedback">Feedback</button>
+        <button class="tab" data-tab="managerAnalytics">Analytics</button>
+      </nav>
+
+      <section id="managerHome" class="page active">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span>Registered Students</span>
+            <strong id="totalStudents">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Total Bookings</span>
+            <strong id="totalBookings">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Recorded Meals</span>
+            <strong id="totalRecords">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Total Food Waste</span>
+            <strong id="totalWaste">0 kg</strong>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Expected Meal Demand</h2>
+          <label for="demandDate">Select date</label>
+          <input type="date" id="demandDate">
+
+          <label for="bufferInput">Preparation buffer (%)</label>
+          <input type="number" id="bufferInput" value="5" min="0" max="50">
+
+          <div id="demandResults" class="menu-grid"></div>
+        </div>
+
+        <div class="panel">
+          <h2>All Student Bookings</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Student</th><th>ID</th><th>Date</th><th>Meal</th>
+                </tr>
+              </thead>
+              <tbody id="allBookings"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="managerMenu" class="page">
+        <div class="panel">
+          <h2>Update Weekly Menu</h2>
+          <form id="menuForm" class="form-grid">
+            <select id="menuMeal">
+              <option>Breakfast</option>
+              <option>Lunch</option>
+              <option>Dinner</option>
+            </select>
+            <input id="menuText" placeholder="Enter menu items" required>
+            <button class="primary" type="submit">Update Menu</button>
+          </form>
+          <p id="menuMessage" class="message"></p>
+          <div id="managerMenuDisplay" class="menu-grid"></div>
+        </div>
+      </section>
+
+      <section id="managerInventory" class="page">
+        <div class="panel">
+          <h2>Ingredient Inventory</h2>
+          <form id="inventoryForm" class="form-grid">
+            <input id="ingredientName" placeholder="Ingredient name" required>
+            <input id="ingredientQuantity" type="number" min="0" step="0.1"
+              placeholder="Available quantity" required>
+            <input id="ingredientUnit" placeholder="Unit (kg, litres)" required>
+            <input id="ingredientMinimum" type="number" min="0" step="0.1"
+              placeholder="Minimum stock" required>
+            <button class="primary" type="submit">Save Ingredient</button>
+          </form>
+          <p id="inventoryMessage" class="message"></p>
+          <div id="inventoryList"></div>
+        </div>
+      </section>
+
+      <section id="managerWaste" class="page">
+        <div class="panel">
+          <h2>Record Actual Attendance and Leftover Food</h2>
+          <form id="wasteForm" class="form-grid">
+            <input id="wasteDate" type="date" required>
+            <select id="wasteMeal" required>
+              <option value="">Select meal</option>
+              <option>Breakfast</option>
+              <option>Lunch</option>
+              <option>Dinner</option>
+            </select>
+            <input id="actualAttendance" type="number" min="0"
+              placeholder="Actual attendance" required>
+            <input id="leftoverKg" type="number" min="0" step="0.1"
+              placeholder="Leftover food (kg)" required>
+            <button class="primary" type="submit">Save Record</button>
+          </form>
+          <p id="wasteMessage" class="message"></p>
+        </div>
+
+        <div class="panel">
+          <h2>Meal Records</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th><th>Meal</th><th>Attendance</th><th>Waste</th>
+                </tr>
+              </thead>
+              <tbody id="mealRecords"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="managerFeedback" class="page">
+        <div class="panel">
+          <h2>Student Feedback</h2>
+          <div id="feedbackList"></div>
+        </div>
+      </section>
+
+      <section id="managerAnalytics" class="page">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span>Total Waste</span>
+            <strong id="analyticsWaste">0 kg</strong>
+          </div>
+          <div class="stat-card">
+            <span>Estimated Cost of Waste</span>
+            <strong id="estimatedCost">₹0</strong>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Waste Cost Calculator</h2>
+          <label for="costPerKg">Food cost per kg (₹)</label>
+          <input type="number" id="costPerKg" value="80" min="0">
+          <p class="hint">This estimates the value of recorded leftover food; it is not actual money saved.</p>
+        </div>
+
+        <div class="panel">
+          <h2>Download Reports</h2>
+          <button class="secondary" id="exportBookings">Download Bookings CSV</button>
+          <button class="secondary" id="exportWaste">Download Waste CSV</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
